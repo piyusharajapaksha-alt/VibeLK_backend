@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Post {
+
+  id        Int      @id @default(autoincrement())
+
+  // user
+  userId    String?
+
+  // basic post
+  type      String   @default("post")
+  title     String?
+  content   String
+
+  // media
+  image     String?
+
+  // category / discovery
+  category  String?
+  location  String?
+  feeling   String?
+
+  // privacy
+  privacy   String   @default("public")
+
+  // event fields
+  eventTitle String?
+  eventDate  String?
+  eventTime  String?
+  eventPrice String?
+
+  // future
+  likes     Int      @default(0)
+  comments  Int      @default(0)
+  shares    Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
