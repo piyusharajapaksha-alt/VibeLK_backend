@@ -1,13 +1,14 @@
-const app=require("./app");
+const app = require("./app");
 
 
-const PORT=5000;
+const PORT = 5000;
 
 
-app.listen(PORT,()=>{
+app.listen(PORT, () => {
+    console.log("DATABASE:", process.env.DATABASE_URL);
 
-console.log(
-`Server running on ${PORT}`
-);
+    console.log(
+        `Server running on ${PORT}`
+    );
 
 });
