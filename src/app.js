@@ -1,18 +1,16 @@
-const express=require("express");
-const cors=require("cors");
+const express = require("express");
+const cors = require("cors");
 
-const postRoutes=require("./routes/postRoutes");
+const postRoutes = require("./routes/postRoutes");
+const userRoutes = require("./routes/userRoutes");
 
-
-const app=express();
-
+const app = express();
 
 app.use(cors());
-
 app.use(express.json());
 
+app.use("/api/posts", postRoutes);
 
-app.use("/api/posts",postRoutes);
+app.use("/api/users", userRoutes);
 
-
-module.exports=app;
+module.exports = app;

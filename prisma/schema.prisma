@@ -8,28 +8,48 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+model User {
+  id String @id @default(uuid())
+
+  authId String @unique
+
+  email String @unique
+
+  name String?
+
+  phone String?
+
+  avatar String?
+
+  provider String @default("email")
+
+  createdAt DateTime @default(now())
+
+  posts Post[]
+}
+
 model Post {
+  id Int @id @default(autoincrement())
 
-  id        Int      @id @default(autoincrement())
-
-  // user
-  userId    String?
+  // User relation
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
 
   // basic post
-  type      String   @default("post")
-  title     String?
-  content   String
+  type    String  @default("post")
+  title   String?
+  content String
 
   // media
-  image     String?
+  image String?
 
   // category / discovery
-  category  String?
-  location  String?
-  feeling   String?
+  category String?
+  location String?
+  feeling  String?
 
   // privacy
-  privacy   String   @default("public")
+  privacy String @default("public")
 
   // event fields
   eventTitle String?
@@ -38,11 +58,10 @@ model Post {
   eventPrice String?
 
   // future
-  likes     Int      @default(0)
-  comments  Int      @default(0)
-  shares    Int      @default(0)
+  likes    Int @default(0)
+  comments Int @default(0)
+  shares   Int @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
 }
